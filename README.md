@@ -21,7 +21,7 @@ Designed and crafted by **[ashtephra](https://ashtephra.com)**, an independent w
 | **Secrets Ops**     | [Doppler](https://www.doppler.com/) (cross-machine secret injection & Cloudflare sync)                            |
 | **Typography**      | Cinzel Decorative, Cinzel, IM Fell English, Almendra SC ([Bunny Fonts](https://fonts.bunny.net/))                 |
 | **Iconography**     | [Font Awesome 6.5](https://fontawesome.com/) (fantasy flavor) + [Lucide React](https://lucide.dev/) (UI controls) |
-| **Authentication**  | Auth.js / NextAuth (Discord OAuth with Player & Admin roles)                                                      |
+| **Authentication**  | [Better Auth](https://www.better-auth.com/) (Discord OAuth, DB sessions with cookie cache)                        |
 | **Package Manager** | `pnpm`                                                                                                            |
 
 ---
@@ -118,7 +118,7 @@ doppler setup # Select project: emberfall-keep, config: dev
 pnpm dev:doppler
 ```
 
-Secrets in Doppler: `DATABASE_URL`, `DIRECT_URL`, `NEXTAUTH_URL`, `NEXTAUTH_SECRET`, `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`.
+Secrets in Doppler: `DATABASE_URL`, `DIRECT_URL`, `BETTER_AUTH_URL`, `BETTER_AUTH_SECRET`, `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`.
 
 ### 3. Database (Neon)
 
