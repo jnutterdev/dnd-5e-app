@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Hero from "@/components/hero";
 import CampaignCard from "@/components/campaigncard";
-import FellowshipCard from "@/components/fellowshipcard";
+import FellowshipCarousel from "@/components/fellowship-carousel";
 import SessionEntry from "@/components/session-entry";
 import MomentsGallery from "@/components/moments-gallery";
 import { activeRoster } from "@/lib/fellowship";
@@ -62,21 +62,7 @@ export default function Home() {
                             View Roster &rarr;
                         </Link>
                     </div>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-                        {activeRoster.map((char) => (
-                            <FellowshipCard
-                                key={char.name}
-                                name={char.name}
-                                player={char.player}
-                                characterClass={char.characterClass}
-                                level={char.level}
-                                race={char.race}
-                                status={char.status}
-                                portrait={char.portrait}
-                                href="/fellowship"
-                            />
-                        ))}
-                    </div>
+                    <FellowshipCarousel characters={activeRoster} />
                 </section>
 
                 {/* Recent Moments */}
