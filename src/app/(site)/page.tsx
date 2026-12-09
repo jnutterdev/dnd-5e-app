@@ -4,7 +4,7 @@ import CampaignCard from "@/components/campaigncard";
 import FellowshipCard from "@/components/fellowshipcard";
 import SessionEntry from "@/components/session-entry";
 import MomentsGallery from "@/components/moments-gallery";
-import { roster } from "@/lib/fellowship";
+import { activeRoster } from "@/lib/fellowship";
 import { campaign, sessions, allMoments } from "@/lib/campaign";
 
 const recentSessions = [...sessions].reverse().slice(0, 3);
@@ -63,7 +63,7 @@ export default function Home() {
                         </Link>
                     </div>
                     <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-                        {roster.map((char) => (
+                        {activeRoster.map((char) => (
                             <FellowshipCard
                                 key={char.name}
                                 name={char.name}
