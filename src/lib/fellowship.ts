@@ -77,7 +77,7 @@ const rosterData: Character[] = [
         player: "Dee",
         race: "Tabaxi",
         characterClass: "Bard",
-        level: 4,
+        level: 3,
         status: "inactive",
         portrait: "/images/fellowship/clover.webp",
     },
