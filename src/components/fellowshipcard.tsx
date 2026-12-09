@@ -14,9 +14,9 @@ export interface CharacterCardProps {
 }
 
 const portraitFilter: Record<CharacterStatus, string> = {
-    active: "grayscale-[0.4] sepia-[0.2] mix-blend-luminosity",
-    inactive: "grayscale-[0.7] opacity-90",
-    fallen: "grayscale-[0.95] opacity-80",
+    active: "",
+    inactive: "grayscale opacity-80 transition-all duration-200 group-hover:grayscale-0 group-hover:opacity-100",
+    fallen: "grayscale opacity-70 transition-all duration-200 group-hover:grayscale-0 group-hover:opacity-90",
 };
 
 export default function FellowshipCard({
