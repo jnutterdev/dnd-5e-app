@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import type { CharacterStatus } from "@/lib/fellowship";
 
 export interface CharacterCardProps {
     name?: string;
@@ -7,10 +8,16 @@ export interface CharacterCardProps {
     characterClass?: string;
     level?: number;
     race?: string;
-    active?: boolean;
+    status?: CharacterStatus;
     portrait?: string;
     href?: string;
 }
+
+const portraitFilter: Record<CharacterStatus, string> = {
+    active: "grayscale-[0.4] sepia-[0.2] mix-blend-luminosity",
+    inactive: "grayscale-[0.7] opacity-90",
+    fallen: "grayscale-[0.95] opacity-80",
+};
 
 export default function FellowshipCard({
     name = "Alistair Thorne",
@@ -18,7 +25,7 @@ export default function FellowshipCard({
     characterClass = "Paladin",
     level = 5,
     race = "Human",
-    active = true,
+    status = "active",
     portrait,
     href = "/fellowship",
 }: CharacterCardProps) {
@@ -35,15 +42,21 @@ export default function FellowshipCard({
                         alt={name}
                         width={300}
                         height={400}
-                        className="w-full h-full object-cover grayscale-[0.4] sepia-[0.2] mix-blend-luminosity"
+                        className={`w-full h-full object-cover ${portraitFilter[status]}`}
                     />
                 ) : (
                     <i className="fa-solid fa-user text-4xl text-[#6898a8]/25"></i>
                 )}
 
-                {!active && (
+                {status === "fallen" && (
                     <span className="absolute top-2 right-2 bg-[#c88878]/20 border border-[#c88878]/40 px-1.5 py-0.5 text-[9px] text-[#c88878] rounded-xs font-['Cinzel'] tracking-wider uppercase flex items-center gap-1 font-semibold">
                         <i className="fa-solid fa-skull text-[10px]"></i> Fallen
+                    </span>
+                )}
+
+                {status === "inactive" && (
+                    <span className="absolute top-2 right-2 bg-[#4a4845]/70 border border-[#9a8c7e]/40 px-1.5 py-0.5 text-[9px] text-[#b8b098] rounded-xs font-['Cinzel'] tracking-wider uppercase flex items-center gap-1 font-semibold">
+                        <i className="fa-regular fa-moon text-[10px]"></i> Inactive
                     </span>
                 )}
             </div>

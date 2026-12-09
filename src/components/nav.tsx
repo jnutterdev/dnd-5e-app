@@ -15,6 +15,7 @@ const navLinks: NavLink[] = [
     { href: "/", label: "Campaign" },
     { href: "/fellowship", label: "Fellowship" },
     { href: "/campaigns", label: "Campaigns" },
+    { href: "/moments", label: "Moments" },
     { href: "/compendium", label: "Compendium" },
     { href: "/gamemasters", label: "Gamemasters" },
 ];
