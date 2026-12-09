@@ -10,8 +10,14 @@ export interface Character {
     portrait?: string;
 }
 
+// Alphabetize by last name when there is one, otherwise the single name.
+function sortKey(name: string): string {
+    const parts = name.trim().split(/\s+/);
+    return (parts.length > 1 ? parts[parts.length - 1] : parts[0]).toLowerCase();
+}
+
 // Source of truth: emberfallkeep/src/content/characters. Campaign: "A Veil of Secrecy".
-export const roster: Character[] = [
+const rosterData: Character[] = [
     {
         name: "Harlan Stone",
         player: "John",
@@ -67,6 +73,10 @@ export const roster: Character[] = [
         portrait: "/images/fellowship/clover.webp",
     },
 ];
+
+export const roster: Character[] = [...rosterData].sort((a, b) =>
+    sortKey(a.name).localeCompare(sortKey(b.name)),
+);
 
 export const activeRoster = roster.filter((c) => c.status === "active");
 export const inactiveRoster = roster.filter((c) => c.status !== "active");
