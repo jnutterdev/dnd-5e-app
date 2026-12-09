@@ -57,6 +57,22 @@ export default function Footer() {
                         <i className="fa-brands fa-discord"></i> Discord
                     </a>
                 </li>
+                <li>
+                    <Link
+                        href="/terms"
+                        className="font-['Cinzel'] text-[9px] tracking-[0.15em] uppercase text-[#9a8c7e] hover:text-[#ddd4b0] px-3 py-1 transition-colors"
+                    >
+                        Terms
+                    </Link>
+                </li>
+                <li>
+                    <Link
+                        href="/privacy"
+                        className="font-['Cinzel'] text-[9px] tracking-[0.15em] uppercase text-[#9a8c7e] hover:text-[#ddd4b0] px-3 py-1 transition-colors"
+                    >
+                        Privacy
+                    </Link>
+                </li>
             </ul>
             <p className="font-['Cinzel'] text-[9px] tracking-[0.18em] uppercase text-[#807868] m-0 flex flex-wrap items-center justify-center gap-2">
                 <span>In Omnia Paratus &middot; Est. 2026</span>
