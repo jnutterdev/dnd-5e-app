@@ -64,6 +64,15 @@ const rosterData: Character[] = [
         portrait: "/images/fellowship/pierre-devereux.webp",
     },
     {
+        name: "Cassian Brightward",
+        player: "Tristan",
+        race: "Half-Elf",
+        characterClass: "Paladin",
+        level: 3,
+        status: "active",
+        // No portrait art yet — card falls back to the placeholder icon.
+    },
+    {
         name: "Clover",
         player: "Dee",
         race: "Tabaxi",
